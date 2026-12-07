@@ -25,3 +25,5 @@ staticfiles/
 
 # Ignore duplicate nested repository
 MoneyMateAi/
+.vercel
+.env*

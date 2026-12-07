@@ -144,3 +144,5 @@ zipp==4.1.0
 gunicorn
 dj-database-url
 psycopg[binary]
+dj-database-url
+psycopg[binary]
