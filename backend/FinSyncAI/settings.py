@@ -14,14 +14,15 @@ load_dotenv(BASE_DIR / ".env")
 # Build paths inside the project
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# SECURITY
-SECRET_KEY = os.getenv(
-    "SECRET_KEY",
-    "b708c5d3-d8b9-41e0-a13f-6cabdbcd08a6"
-)
+#security 
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+if not SECRET_KEY:
+    raise ValueError("SECRET_KEY environment variable is missing")
+
 api_key = os.getenv("GEMINI_API_KEY")
 
-DEBUG = os.getenv("DEBUG", "False") == "False"
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = ["*"]
 
@@ -34,6 +35,7 @@ CSRF_TRUSTED_ORIGINS = [
     "https://*.preview.emergentcf.cloud",
     "https://*.emergentcf.cloud",
     "https://finsyncai.up.railway.app",
+    "https://*.vercel.app",
 ]
 
 # Trust proxy headers so Django knows requests are HTTPS
